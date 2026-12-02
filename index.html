@@ -589,27 +589,28 @@
     <!-- ---------- Discovery Project Feature ---------- -->
     <div class="project-card">
       <div>
-        <span class="badge">Discovery Project · ECE 1100 · In Progress</span>
+        <span class="badge">Discovery Project · ECE 1100 · Completed</span>
         <h3>ESP32 Multi-Subject Flashcard Device</h3>
         <p>
-          A low-cost, handheld study device I am designing around an ESP32 microcontroller. It will store flashcard
-          decks for multiple subjects, starting with Japanese vocabulary, and quiz me without the distractions of a phone.
+          A low-cost study device I built around an ESP32 microcontroller, a 0.96" OLED screen, and four buttons.
+          It holds flashcard decks for three of my classes (Japanese, computer engineering, and Java), keeps score,
+          and lets me review only the cards I missed, without the distractions of a phone.
         </p>
         <ul class="tags">
           <li>ESP32</li>
-          <li>Hardware prototyping</li>
-          <li>Design thinking</li>
+          <li>C++</li>
+          <li>I2C</li>
+          <li>Breadboard prototyping</li>
+          <li>Debugging</li>
         </ul>
       </div>
-      <!-- Before the Showcase, replace this card with your own photo of the device (required by the assignment):
-           <img class="photo" src="images/flashcard-device.jpg" alt="ESP32 flashcard device prototype"> -->
-      <div class="card" style="text-align: center;">
-        <span class="eyebrow">Status</span>
-        <h3 style="margin-top: 0;">Design complete · Build starting</h3>
-        <p style="margin: 0;">Prototype photos and results will be posted here as the build progresses.</p>
-      </div>
+      <figure style="margin: 0;">
+        <img class="photo" src="images/flashcard-device.jpg" alt="My finished ESP32 flashcard device showing a Japanese vocabulary card on the OLED screen">
+        <figcaption>The finished device showing the subject menu: ESP32 (left), OLED screen (center), and four buttons along the top.</figcaption>
+      </figure>
     </div>
 
+    <!-- ===== THE PROBLEM ===== -->
     <h3>The Problem</h3>
     <p>
       This semester I started learning Japanese, and the class has a vocabulary exam every few weeks. Flashcards are
@@ -620,53 +621,109 @@
       affordable for a student and something I could build and test in my dorm room.
     </p>
 
-    <h3>The Process</h3>
-    <p>I am following the design thinking process to move from an idea to a working prototype. The first three
-    stages are complete, and the build is next.</p>
+    <!-- ===== WHERE THE IDEA CAME FROM ===== -->
+    <h3>Where the Idea Came From</h3>
+    <p>
+      The idea came straight from how I was already studying. Before each Japanese vocabulary exam I was making digital
+      flashcards and quizzing myself on my laptop, and I kept getting pulled away by everything else on the screen.
+      As a computer engineering student, I asked myself: what if my flashcards lived on their own small device that
+      does only one thing? I also realized I study the same way for my other classes, so I designed it to hold decks
+      for ECE 2020 (digital logic) and CS 1331 (Java) too. That became my Discovery Project pitch.
+    </p>
+
+    <!-- ===== TIMELINE ===== -->
+    <h3>Project Timeline</h3>
+    <p>
+      My original plan was to order parts in early October and finish by mid-November. Exams in my other classes pushed
+      the build back, so I made a shorter schedule and did most of the hands-on work in the last two weeks.
+    </p>
 
     <div class="step">
-      <h4>1. Empathize ✓</h4>
+      <h4>Early October · Project pitch</h4>
+      <p>Proposed the device, a parts list (ESP32, OLED screen, buttons, breadboard), a timeline, and the ECE skills I
+      wanted to build.</p>
+    </div>
+    <div class="step">
+      <h4>November 10 · ePortfolio launched</h4>
+      <p>Published the problem, requirements, and system design on this page.</p>
+    </div>
+    <div class="step">
+      <h4>November 12–13 · Parts ordered, schedule rebuilt</h4>
+      <p>Picked specific parts and ordered them: a 3-pack of ESP32 boards, a 3-pack of OLED screens, push buttons,
+      breadboards, and jumper wires. Buying packs of three gave me spares in case something broke.</p>
+    </div>
+    <div class="step">
+      <h4>November 18 · Software setup</h4>
+      <p>Parts arrived. Installed the Arduino IDE, ESP32 board support, and the U8g2 display library.</p>
+    </div>
+    <div class="step">
+      <h4>November 29 · Big build day</h4>
+      <p>Placed the ESP32 on the breadboard, fixed a missing USB driver, ran my first program (a blinking LED), wired
+      the OLED screen, debugged a short circuit, got my first text on the screen, and wired and tested all four buttons.</p>
+    </div>
+    <div class="step">
+      <h4>November 30 · Firmware</h4>
+      <p>Wrote the flashcard program: a subject menu, card flipping, "got it" and "missed" tracking, a score screen,
+      and a review mode for missed cards.</p>
+    </div>
+    <div class="step">
+      <h4>December 1 · Real decks and polish</h4>
+      <p>Loaded real cards from my class study guides, added a way back to the menu, and prepared for the Showcase.</p>
+    </div>
+    <div class="step">
+      <h4>December 2 · Discovery Project Showcase</h4>
+      <p>Presented and demonstrated the working device live over Google Meet.</p>
+    </div>
+
+    <!-- ===== PROCESS ===== -->
+    <h3>The Process</h3>
+    <p>I followed the design thinking process to move from an idea to a working prototype.</p>
+
+    <div class="step">
+      <h4>1. Empathize</h4>
       <p>
-        I started with my own study habits while preparing for weekly vocabulary exams. What I needed most was quick
-        review sessions, the ability to focus on one lesson at a time, and fewer distractions.
+        I started with my own study habits while preparing for vocabulary exams. What I needed most was quick review
+        sessions, the ability to focus on one topic at a time, and fewer distractions.
       </p>
     </div>
     <div class="step">
-      <h4>2. Define ✓</h4>
+      <h4>2. Define</h4>
       <p>
         I defined the goal as a handheld device that displays a card, lets the user flip it to see the answer, marks
-        whether they knew it, and moves to the next card, with decks organized by subject and lesson.
+        whether they knew it, and moves to the next card, with decks organized by subject. To count as complete, it had
+        to read button presses, offer at least three subject decks, and show a score at the end of each session.
       </p>
     </div>
     <div class="step">
-      <h4>3. Ideate ✓</h4>
+      <h4>3. Ideate</h4>
       <p>
-        I chose the ESP32 because it is inexpensive, well documented, and has built-in Wi-Fi, which leaves room to
-        load new decks wirelessly in a future version. I then planned how the buttons, screen, and storage will fit
-        together (see the system diagram below) and presented the idea in my project pitch.
+        I chose the ESP32 because it is inexpensive, well documented, and has built-in Wi-Fi for future upgrades. I
+        planned how the buttons, screen, and memory fit together (see the system diagram below).
       </p>
     </div>
     <div class="step">
-      <h4>4. Prototype (next)</h4>
+      <h4>4. Prototype</h4>
       <p>
-        I will build the first prototype on a breadboard so I can change the wiring easily, then write the firmware
-        that shows a card, flips it, and moves through a deck. The goal is to keep the total cost low enough for any
-        student to build one.
+        I built the prototype on a breadboard so I could change the wiring easily, and I tested each part on its own
+        before combining them: first the board (a blinking LED), then the screen (a "Hello" message), then the buttons
+        (a Serial Monitor test). Then I wrote the firmware in C++ as a state machine with four screens: menu, card front,
+        card back, and score. Each button does something different depending on which screen is showing.
       </p>
     </div>
     <div class="step">
-      <h4>5. Test (upcoming)</h4>
+      <h4>5. Test</h4>
       <p>
-        I will use the device to study for my Japanese vocabulary exams, note what slows me down or feels awkward,
-        and improve the design based on what I find.
+        I loaded real decks from my classes: Japanese vocabulary from Lesson 6, sequential logic terms from ECE 2020,
+        and object-oriented concepts from CS 1331. Testing showed I needed a way back to the menu after picking the
+        wrong deck, so I added one. I also added debouncing in code, which waits for a button's signal to settle so
+        one press always counts exactly once.
       </p>
     </div>
 
-    <!-- GRAPHIC 4: system block diagram (edit the labels so they match your real build) -->
     <figure>
       <div class="scroll-x"><svg class="graphic" viewBox="0 0 760 300" role="img" aria-labelledby="sysTitle sysDesc">
         <title id="sysTitle">Flashcard device system diagram</title>
-        <desc id="sysDesc">Buttons send input to the ESP32 microcontroller, which reads decks from flash storage and shows cards on the display. Wi-Fi deck loading is planned for a future version.</desc>
+        <desc id="sysDesc">Four buttons send input to the ESP32 microcontroller, which reads decks from flash memory and shows cards on a 0.96 inch OLED screen over I2C. Wi-Fi deck loading is a future upgrade.</desc>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="#13294b"></path>
@@ -675,19 +732,19 @@
         <rect x="0" y="0" width="760" height="300" fill="#ffffff"></rect>
 
         <rect x="30" y="110" width="160" height="80" rx="10" fill="#f4ead0" stroke="#c9a227" stroke-width="2"></rect>
-        <text x="110" y="145" text-anchor="middle" font-size="17" font-weight="700" fill="#13294b">Buttons</text>
-        <text x="110" y="168" text-anchor="middle" font-size="13" fill="#5b6577">flip · knew it · missed</text>
+        <text x="110" y="145" text-anchor="middle" font-size="17" font-weight="700" fill="#13294b">4 Buttons</text>
+        <text x="110" y="168" text-anchor="middle" font-size="13" fill="#5b6577">flip · menu · answer</text>
 
         <rect x="290" y="95" width="180" height="110" rx="12" fill="#13294b"></rect>
         <text x="380" y="143" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">ESP32</text>
-        <text x="380" y="167" text-anchor="middle" font-size="13" fill="#c9a227">quiz logic · firmware</text>
+        <text x="380" y="167" text-anchor="middle" font-size="13" fill="#c9a227">C++ state machine</text>
 
         <rect x="570" y="110" width="160" height="80" rx="10" fill="#f4ead0" stroke="#c9a227" stroke-width="2"></rect>
-        <text x="650" y="145" text-anchor="middle" font-size="17" font-weight="700" fill="#13294b">Display</text>
-        <text x="650" y="168" text-anchor="middle" font-size="13" fill="#5b6577">shows card front/back</text>
+        <text x="650" y="145" text-anchor="middle" font-size="17" font-weight="700" fill="#13294b">OLED Display</text>
+        <text x="650" y="168" text-anchor="middle" font-size="13" fill="#5b6577">0.96" screen over I2C</text>
 
         <rect x="290" y="235" width="180" height="50" rx="10" fill="#ffffff" stroke="#13294b" stroke-width="2"></rect>
-        <text x="380" y="265" text-anchor="middle" font-size="15" font-weight="600" fill="#13294b">Flash storage: decks</text>
+        <text x="380" y="265" text-anchor="middle" font-size="15" font-weight="600" fill="#13294b">Flash memory: 3 decks</text>
 
         <rect x="290" y="12" width="180" height="50" rx="10" fill="#ffffff" stroke="#13294b" stroke-width="2" stroke-dasharray="6 5"></rect>
         <text x="380" y="42" text-anchor="middle" font-size="15" font-weight="600" fill="#5b6577">Wi-Fi decks (future)</text>
@@ -697,22 +754,133 @@
         <line x1="380" y1="235" x2="380" y2="209" stroke="#13294b" stroke-width="2.5" marker-end="url(#arrow)"></line>
         <line x1="380" y1="62" x2="380" y2="91" stroke="#5b6577" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"></line>
       </svg></div>
-      <figcaption>Planned system design for the flashcard device (created by me).</figcaption>
+      <figcaption>System design of my flashcard device (created by me).</figcaption>
     </figure>
 
-    <h3>The Outcome So Far</h3>
+    <!-- ===== BUILD IN PICTURES ===== -->
+    <h3>The Build in Pictures</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0;">
+      <figure>
+        <img class="photo" src="images/esp32-and-breadboard.jpg" alt="ESP32 board next to an empty breadboard">
+        <figcaption>Day one: the ESP32 board and the breadboard before any wiring.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo" src="images/driver-fix.png" alt="Windows Device Manager showing the CP2102 chip without a driver">
+        <figcaption>My laptop could not see the board. Device Manager showed the CP2102 USB chip needed a driver, so I installed it.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo" src="images/blink-test.jpg" alt="ESP32 board with its blue LED lit">
+        <figcaption>My first program: the ESP32's blue LED blinking, which proved the board, driver, and upload all worked.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo" src="images/oled-first-test.jpg" alt="OLED screen showing Discovery Project and Hello Dylan">
+        <figcaption>First screen test: the ESP32 talking to the OLED over I2C using two data wires.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo" src="images/button-test.png" alt="Serial Monitor showing all four buttons detected">
+        <figcaption>Button test: the Serial Monitor confirms each button is detected on the right pin.</figcaption>
+      </figure>
+      <!-- Add these after taking the photos (delete the comment markers around each one):
+      <figure>
+        <img class="photo" src="images/card-screen.jpg" alt="OLED showing a Japanese flashcard">
+        <figcaption>A flashcard. The yellow strip shows the deck and progress; the blue area shows the card.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo" src="images/score-screen.jpg" alt="OLED showing the session score">
+        <figcaption>The score screen at the end of a session, with the option to review only missed cards.</figcaption>
+      </figure>
+      -->
+    </div>
+
+    <figure>
+      <video class="photo" controls preload="metadata" style="max-width: 720px; margin: 0 auto;">
+        <source src="images/first-screen-test.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+      <figcaption>Video: the moment the screen first worked. Plugging in the ESP32 brings up "Hello Dylan!" over I2C.</figcaption>
+    </figure>
+
+    <!-- ===== SUCCESSES AND SETBACKS ===== -->
+    <h3>Successes and Setbacks</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0;">
+      <div class="card">
+        <h3 style="margin-top: 0;">Successes</h3>
+        <ul>
+          <li>Built a working device that meets every goal in my pitch.</li>
+          <li>Tested each part on its own before combining them, which made problems easy to find.</li>
+          <li>Loaded real study material from three of my classes.</li>
+          <li>Wrote firmware that is organized enough to add new decks in one line each.</li>
+          <li>Recovered from a late start and still finished before the Showcase.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top: 0;">Setbacks and how I fixed them</h3>
+        <ul>
+          <li><strong>Late start.</strong> Exams pushed my build back about five weeks, so I rebuilt my schedule around the time I had left.</li>
+          <li><strong>Board not detected.</strong> The laptop had no driver for the board's USB chip. I found it in Device Manager and installed it.</li>
+          <li><strong>Garbled text.</strong> The Serial Monitor showed symbols because its speed did not match my code (9600 vs 115200 baud).</li>
+          <li><strong>Short circuit.</strong> The board kept shutting off. Testing one wire at a time showed the screen's pins were plugged into a power rail, which connected power straight to ground. Giving each pin its own column fixed it.</li>
+          <li><strong>Split power rail.</strong> Buttons on the far side did not work because the breadboard's rail has a break in the middle. I moved those wires to the powered half.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0;">
+      <figure>
+        <img class="photo" src="images/oled-in-rail.jpg" alt="OLED screen plugged into the breadboard power rail">
+        <figcaption>Before: the cause of my short circuit. The screen's four pins sat in one power rail, which connects them all together.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo" src="images/oled-fixed.jpg" alt="OLED screen moved into the main breadboard area with each pin in its own column">
+        <figcaption>After: the screen moved into the main area so each pin has its own column, with short wires bringing power and ground from the ESP32.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ===== OUTCOME ===== -->
+    <h3>The Outcome</h3>
     <p>
-      The project is in progress. The problem, requirements, and system design are complete, and I am moving into
-      the build. My goal for the Discovery Project Showcase is a working device that can store several decks and
-      quiz me through a full Japanese vocabulary lesson. I will update this page with photos, results, and lessons
-      learned as the build comes together.
+      The device works and meets every goal I set in my project pitch:
+    </p>
+    <ul>
+      <li>✓ Displays flashcards and reads button presses</li>
+      <li>✓ Lets me choose between three subject decks: Japanese (11 cards), CmpE Terms (10), and Java (10)</li>
+      <li>✓ Tracks which cards I get right or miss</li>
+      <li>✓ Shows a score at the end of each session</li>
+      <li>✓ Bonus: a review mode that replays only the missed cards</li>
+    </ul>
+    <p>
+      It runs from a portable charger, so it does not need a laptop once the program is loaded.
     </p>
 
+    <!-- ===== ECE SKILLS ===== -->
+    <h3>ECE Skills I Gained</h3>
+    <ul>
+      <li><strong>Breadboard circuits:</strong> how rows, columns, and power rails are connected, and how to wire power and ground safely.</li>
+      <li><strong>Microcontroller programming in C++:</strong> structs, arrays, and the setup/loop structure of embedded programs.</li>
+      <li><strong>I2C communication:</strong> connecting a display with only two data lines (SDA for data, SCL for clock).</li>
+      <li><strong>Digital inputs:</strong> using pull-up resistors so a button pin reads HIGH until a press pulls it LOW.</li>
+      <li><strong>Debouncing:</strong> filtering out the quick on/off flickers that happen when a button's metal contacts touch.</li>
+      <li><strong>State machines:</strong> organizing a program into screens, the same idea as the FSMs in ECE 2020.</li>
+      <li><strong>Systematic debugging:</strong> isolating a problem by adding one wire at a time and testing after each step.</li>
+    </ul>
+
+    <!-- ===== FINAL THOUGHTS ===== -->
+    <h3>Final Thoughts</h3>
+    <p>
+      This project turned something I do every week, studying flashcards, into a piece of hardware I designed and built
+      myself. The most valuable part was not when everything worked, but the hours when it did not: a board the laptop
+      could not see, a screen that stayed dark, and a short circuit that kept shutting everything off. Each problem
+      taught me to slow down, test one piece at a time, and understand why something works instead of just copying a
+      wiring diagram. I also saw my classes connect in a real way. The state machine in my firmware uses the same idea
+      as the FSMs from ECE 2020, and the flashcards themselves are what I study for ECE 2020, CS 1331, and Japanese.
+    </p>
+
+    <!-- ===== WHAT COMES NEXT ===== -->
     <h3>What Comes Next</h3>
     <p>
-      After the first working version, I want to use the ESP32's Wi-Fi to load new decks from my laptop, add a simple
-      spaced-repetition system so the device shows harder cards more often, and use my 3D printing experience to
-      design a case so it can travel in my backpack.
+      Next, I want to measure button bounce on an oscilloscope to confirm my debounce timing, add a battery and a
+      3D-printed case so the device fits in my backpack, use the ESP32's Wi-Fi to load new decks from my laptop, and
+      add spaced repetition so the device shows harder cards more often.
     </p>
 
     <hr style="border: none; border-top: 1px solid var(--line); margin: 48px 0;">
